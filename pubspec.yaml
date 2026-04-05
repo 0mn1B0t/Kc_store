@@ -1,0 +1,130 @@
+# name: phonestore_manager
+# description: A Flutter desktop app for managing a phone & accessories store.
+# publish_to: "none"
+# version: 1.0.0+1
+
+# environment:
+#   sdk: ">=3.3.0 <4.0.0"
+
+# dependencies:
+#   flutter:
+#     sdk: flutter
+
+#   auto_route: ^11.1.0
+
+#   flutter_bloc: ^8.1.6
+#   equatable: ^2.0.5
+
+#   sqflite: ^2.3.3+1
+#   path: ^1.9.0
+
+#   pdf: ^3.11.1
+#   printing: ^5.13.2
+
+#   mobile_scanner: ^5.2.3
+
+#   fl_chart: ^0.69.0
+
+#   flutter_local_notifications: ^17.2.3
+
+#   get_it: ^8.0.2
+#   injectable: ^2.4.4
+
+#   intl: ^0.19.0
+#   uuid: ^4.4.2
+#   dartz: ^0.10.1
+
+# dev_dependencies:
+#   flutter_test:
+#     sdk: flutter
+#   flutter_lints: ^4.0.0
+#   auto_route_generator: ^10.4.0
+#   build_runner: ^2.4.13
+#   injectable_generator: ^2.6.2
+
+# flutter:
+#   uses-material-design: true
+#   # assets:
+#     # - assets/images/
+#     # - assets/fonts/
+#   # fonts:
+#   #   - family: Inter
+#   #     fonts:
+#   #       - asset: assets/fonts/Inter-Regular.ttf
+#   #       - asset: assets/fonts/Inter-Medium.ttf
+#   #         weight: 500
+#   #       - asset: assets/fonts/Inter-SemiBold.ttf
+#   #         weight: 600
+#   #       - asset: assets/fonts/Inter-Bold.ttf
+#   #         weight: 700
+
+name: phonestore_manager
+description: A Flutter desktop app for managing a phone & accessories store.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # --- Navigation ---
+  auto_route: ^11.1.0
+
+  # --- State Management ---
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+
+  # --- Local Database ---
+  sqflite: ^2.3.3+1
+  sqflite_common_ffi: any
+  path: ^1.9.0
+
+  # --- PDF Generation ---
+  pdf: ^3.11.1
+  printing: ^5.13.2
+
+  # --- Barcode Scanning ---
+  mobile_scanner: ^5.2.3
+
+  # --- Charts ---
+  fl_chart: ^0.69.0
+
+  # --- Notifications ---
+  flutter_local_notifications: ^17.2.3
+
+  # --- DI ---
+  get_it: ^8.0.2
+  injectable: ^2.4.4
+
+  # --- Utilities ---
+  intl: ^0.19.0
+  uuid: ^4.4.2
+  dartz: ^0.10.1
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  auto_route_generator: ^10.4.0
+  build_runner: ^2.4.13
+  injectable_generator: ^2.6.2
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+  #   - assets/fonts/
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: assets/fonts/Inter-Regular.ttf
+  #       - asset: assets/fonts/Inter-Medium.ttf
+  #         weight: 500
+  #       - asset: assets/fonts/Inter-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/Inter-Bold.ttf
+  #         weight: 700
