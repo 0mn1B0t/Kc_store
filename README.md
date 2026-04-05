@@ -41,8 +41,9 @@ flutter pub run build_runner build --delete-conflicting-outputs
 ```
 
 This generates:
-- `lib/presentation/router/app_router.gr.dart`  (AutoRoute)
-- `lib/core/di/injection.config.dart`           (Injectable)
+
+- `lib/presentation/router/app_router.gr.dart` (AutoRoute)
+- `lib/core/di/injection.config.dart` (Injectable)
 
 > Re-run this command any time you add new routes or annotated classes.
 
@@ -65,6 +66,7 @@ flutter run
 ```
 lib/
 ├── core/
+    ├── router/        # AppRouter (AutoRoute)
 │   ├── constants/     # AppConstants (currency, categories, prefs keys)
 │   ├── database/      # DatabaseHelper (SQLite singleton)
 │   ├── di/            # injection.dart + generated injection.config.dart
@@ -81,7 +83,7 @@ lib/
 │   └── repositories/  # SQLite implementations
 │
 └── presentation/
-    ├── router/        # AppRouter (AutoRoute)
+    ├── cubit/
     ├── screens/
     │   ├── dashboard/
     │   ├── inventory/
@@ -97,25 +99,25 @@ lib/
 
 ## DI Annotations Quick Reference
 
-| Annotation               | Scope       | Used on                        |
-|--------------------------|-------------|--------------------------------|
-| `@singleton`             | App-wide    | `DatabaseHelper`               |
-| `@LazySingleton(as: T)`  | App-wide    | Repository implementations     |
-| `@lazySingleton`         | App-wide    | All use cases                  |
-| `@injectable`            | Factory     | All Cubits (new per screen)    |
+| Annotation              | Scope    | Used on                     |
+| ----------------------- | -------- | --------------------------- |
+| `@singleton`            | App-wide | `DatabaseHelper`            |
+| `@LazySingleton(as: T)` | App-wide | Repository implementations  |
+| `@lazySingleton`        | App-wide | All use cases               |
+| `@injectable`           | Factory  | All Cubits (new per screen) |
 
 ---
 
 ## Screens
 
-| Screen           | Route             | Description                                  |
-|------------------|-------------------|----------------------------------------------|
-| Dashboard        | `/dashboard`      | KPI cards, low stock alerts, quick actions   |
-| Inventory        | `/inventory`      | Product list, search, filter, CRUD           |
-| Add/Edit Product | `/inventory/add`  | Form with barcode scanner                    |
-| New Sale         | `/new-sale`       | Product grid, cart, customer details         |
-| Receipt          | `/receipt/:id`    | On-screen preview, PDF export, print         |
-| Sales History    | `/history`        | Transaction list, date filters, search       |
-| Sale Detail      | `/history/:id`    | Full breakdown, reprint button               |
-| Reports          | `/reports`        | Revenue chart, top products, profit summary  |
-| Settings         | `/settings`       | Store info, low stock threshold              |
+| Screen           | Route            | Description                                 |
+| ---------------- | ---------------- | ------------------------------------------- |
+| Dashboard        | `/dashboard`     | KPI cards, low stock alerts, quick actions  |
+| Inventory        | `/inventory`     | Product list, search, filter, CRUD          |
+| Add/Edit Product | `/inventory/add` | Form with barcode scanner                   |
+| New Sale         | `/new-sale`      | Product grid, cart, customer details        |
+| Receipt          | `/receipt/:id`   | On-screen preview, PDF export, print        |
+| Sales History    | `/history`       | Transaction list, date filters, search      |
+| Sale Detail      | `/history/:id`   | Full breakdown, reprint button              |
+| Reports          | `/reports`       | Revenue chart, top products, profit summary |
+| Settings         | `/settings`      | Store info, low stock threshold             |
