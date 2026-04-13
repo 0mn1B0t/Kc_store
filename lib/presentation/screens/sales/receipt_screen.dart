@@ -17,7 +17,7 @@ class ReceiptScreen extends StatelessWidget {
 
   const ReceiptScreen({
     super.key,
-    @PathParam('saleId') required this.saleId,
+    required this.saleId,
     this.sale,
   });
 
@@ -280,7 +280,7 @@ class _ReceiptPreview extends StatelessWidget {
                               Expanded(
                                 flex: 2,
                                 child: Text(
-                                  '$currency${fmt.format(item.unitPrice)}',
+                                  '$currency ${fmt.format(item.unitPrice)}',
                                   textAlign: TextAlign.right,
                                   style: AppTextStyles.bodyMedium,
                                 ),
@@ -288,7 +288,7 @@ class _ReceiptPreview extends StatelessWidget {
                               Expanded(
                                 flex: 2,
                                 child: Text(
-                                  '$currency${fmt.format(item.subtotal)}',
+                                  '$currency ${fmt.format(item.subtotal)}',
                                   textAlign: TextAlign.right,
                                   style: AppTextStyles.bodyMedium.copyWith(
                                     fontWeight: FontWeight.w600,
@@ -306,13 +306,13 @@ class _ReceiptPreview extends StatelessWidget {
                       // Totals
                       _TotalRow(
                         label: 'Subtotal',
-                        value: '$currency${fmt.format(sale.subtotal)}',
+                        value: '$currency ${fmt.format(sale.subtotal)}',
                       ),
                       if (sale.discount > 0) ...[
                         const SizedBox(height: 6),
                         _TotalRow(
                           label: 'Discount',
-                          value: '-$currency${fmt.format(sale.discount)}',
+                          value: '-$currency ${fmt.format(sale.discount)}',
                           valueColor: AppColors.error,
                         ),
                       ],
@@ -335,7 +335,7 @@ class _ReceiptPreview extends StatelessWidget {
                             ),
                             const Spacer(),
                             Text(
-                              '$currency${fmt.format(sale.totalAmount)}',
+                              '$currency ${fmt.format(sale.totalAmount)}',
                               style: AppTextStyles.heading3.copyWith(
                                 color: AppColors.primary,
                               ),

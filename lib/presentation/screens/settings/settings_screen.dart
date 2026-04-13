@@ -1,9 +1,13 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:phonestore_manager/core/router/app_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:phonestore_manager/core/auth/auth_guard.dart';
+import 'package:phonestore_manager/core/auth/auth_service.dart';
 import 'package:phonestore_manager/core/constants/app_constants.dart';
+import 'package:phonestore_manager/core/di/injection.dart';
 import 'package:phonestore_manager/core/theme/app_theme.dart';
 import 'package:phonestore_manager/presentation/widgets/app_card.dart';
 
@@ -237,6 +241,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               ],
                             ),
                             const SizedBox(height: 20),
+                            _PinSection(),
+                            const SizedBox(height: 20),
                             _AboutSection(),
                           ],
                         ),
@@ -432,5 +438,108 @@ class _AboutRow extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+// ─── PIN Security Section ─────────────────────────────────────────────────────
+
+class _PinSection extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: AppColors.warning.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Icon(
+                  Icons.lock_outline_rounded,
+                  color: AppColors.warning,
+                  size: 18,
+                ),
+              ),
+              const SizedBox(width: 12),
+              const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Security', style: AppTextStyles.heading3),
+                  Text('Manage app PIN', style: AppTextStyles.bodySmall),
+                ],
+              ),
+            ],
+          ),
+          const Divider(height: 24),
+          // Change PIN button
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => _resetPin(context),
+              icon: const Icon(Icons.pin_outlined, size: 18),
+              label: const Text('Change PIN'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.primary,
+                padding: const EdgeInsets.symmetric(vertical: 12),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          // Lock app now button
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => _lockApp(context),
+              icon: const Icon(Icons.lock_rounded, size: 18),
+              label: const Text('Lock App Now'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.error,
+                side: const BorderSide(color: AppColors.error),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _resetPin(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Change PIN'),
+        content: const Text(
+          'You will be taken to the PIN setup screen. '
+          'You will need to set a new PIN to continue using the app.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Continue'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true && context.mounted) {
+      await getIt<AuthService>().clearPin();
+      SessionAuth.isAuthenticated = false;
+      context.router.replaceAll([const AuthRoute()]);
+    }
+  }
+
+  void _lockApp(BuildContext context) {
+    SessionAuth.isAuthenticated = false;
+    context.router.replaceAll([const AuthRoute()]);
   }
 }

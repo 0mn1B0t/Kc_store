@@ -19,11 +19,14 @@ import '../../domain/repositories/sale_repository.dart' as _i196;
 import '../../domain/usecases/product_usecases.dart' as _i975;
 import '../../domain/usecases/sale_usecases.dart' as _i693;
 import '../../presentation/cubit/add_edit_product_cubit.dart' as _i153;
+import '../../presentation/cubit/auth_cubit.dart' as _i729;
 import '../../presentation/cubit/dashboard_cubit.dart' as _i724;
 import '../../presentation/cubit/inventory_cubit.dart' as _i156;
 import '../../presentation/cubit/new_sale_cubit.dart' as _i537;
 import '../../presentation/cubit/reports_cubit.dart' as _i1069;
 import '../../presentation/cubit/sales_history_cubit.dart' as _i1000;
+import '../auth/auth_guard.dart' as _i580;
+import '../auth/auth_service.dart' as _i88;
 import '../database/database_helper.dart' as _i64;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -37,7 +40,12 @@ extension GetItInjectableX on _i174.GetIt {
       environment,
       environmentFilter,
     );
+    gh.singleton<_i88.AuthService>(() => _i88.AuthService());
     gh.singleton<_i64.DatabaseHelper>(() => _i64.DatabaseHelper());
+    gh.factory<_i729.AuthCubit>(
+        () => _i729.AuthCubit(authService: gh<_i88.AuthService>()));
+    gh.singleton<_i580.AuthGuard>(
+        () => _i580.AuthGuard(gh<_i88.AuthService>()));
     gh.lazySingleton<_i196.SaleRepository>(
         () => _i153.SaleRepositoryImpl(gh<_i64.DatabaseHelper>()));
     gh.lazySingleton<_i933.ProductRepository>(

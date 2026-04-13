@@ -12,6 +12,7 @@ class ShellScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return AutoTabsRouter(
       routes: const [
+        // AuthRoute(),
         DashboardRoute(),
         InventoryRoute(),
         NewSaleRoute(),

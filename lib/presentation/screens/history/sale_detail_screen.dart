@@ -15,7 +15,7 @@ class SaleDetailScreen extends StatelessWidget {
 
   const SaleDetailScreen({
     super.key,
-    @PathParam('saleId') required this.saleId,
+    required this.saleId,
     this.sale,
   });
 
@@ -140,7 +140,7 @@ class SaleDetailScreen extends StatelessWidget {
                                           Expanded(
                                             flex: 2,
                                             child: Text(
-                                              '$currency${fmt.format(item.unitPrice)}',
+                                              '$currency ${fmt.format(item.unitPrice)}',
                                               textAlign: TextAlign.right,
                                               style: AppTextStyles.bodyMedium,
                                             ),
@@ -148,7 +148,7 @@ class SaleDetailScreen extends StatelessWidget {
                                           Expanded(
                                             flex: 2,
                                             child: Text(
-                                              '$currency${fmt.format(item.subtotal)}',
+                                              '$currency ${fmt.format(item.subtotal)}',
                                               textAlign: TextAlign.right,
                                               style: AppTextStyles.bodyMedium
                                                   .copyWith(
@@ -165,7 +165,7 @@ class SaleDetailScreen extends StatelessWidget {
                                   _TotalLine(
                                     label: 'Subtotal',
                                     value:
-                                        '$currency${fmt.format(sale!.subtotal)}',
+                                        '$currency ${fmt.format(sale!.subtotal)}',
                                   ),
                                   if (sale!.discount > 0) ...[
                                     const SizedBox(height: 8),
@@ -181,8 +181,8 @@ class SaleDetailScreen extends StatelessWidget {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 16, vertical: 12),
                                     decoration: BoxDecoration(
-                                      color:
-                                          AppColors.primary.withValues(alpha: 0.06),
+                                      color: AppColors.primary
+                                          .withValues(alpha: 0.06),
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Row(
@@ -191,7 +191,7 @@ class SaleDetailScreen extends StatelessWidget {
                                             style: AppTextStyles.heading3),
                                         const Spacer(),
                                         Text(
-                                          '$currency${fmt.format(sale!.totalAmount)}',
+                                          '$currency ${fmt.format(sale!.totalAmount)}',
                                           style:
                                               AppTextStyles.heading3.copyWith(
                                             color: AppColors.primary,

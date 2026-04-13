@@ -60,6 +60,22 @@ class AddEditProductRouteArgs {
 }
 
 /// generated route for
+/// [AuthScreen]
+class AuthRoute extends PageRouteInfo<void> {
+  const AuthRoute({List<PageRouteInfo>? children})
+      : super(AuthRoute.name, initialChildren: children);
+
+  static const String name = 'AuthRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const AuthScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [DashboardScreen]
 class DashboardRoute extends PageRouteInfo<void> {
   const DashboardRoute({List<PageRouteInfo>? children})
@@ -118,7 +134,6 @@ class ReceiptRoute extends PageRouteInfo<ReceiptRouteArgs> {
   }) : super(
           ReceiptRoute.name,
           args: ReceiptRouteArgs(key: key, saleId: saleId, sale: sale),
-          rawPathParams: {'saleId': saleId},
           initialChildren: children,
         );
 
@@ -127,10 +142,7 @@ class ReceiptRoute extends PageRouteInfo<ReceiptRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final pathParams = data.inheritedPathParams;
-      final args = data.argsAs<ReceiptRouteArgs>(
-        orElse: () => ReceiptRouteArgs(saleId: pathParams.getString('saleId')),
-      );
+      final args = data.argsAs<ReceiptRouteArgs>();
       return ReceiptScreen(key: args.key, saleId: args.saleId, sale: args.sale);
     },
   );
@@ -188,7 +200,6 @@ class SaleDetailRoute extends PageRouteInfo<SaleDetailRouteArgs> {
   }) : super(
           SaleDetailRoute.name,
           args: SaleDetailRouteArgs(key: key, saleId: saleId, sale: sale),
-          rawPathParams: {'saleId': saleId},
           initialChildren: children,
         );
 
@@ -197,11 +208,7 @@ class SaleDetailRoute extends PageRouteInfo<SaleDetailRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final pathParams = data.inheritedPathParams;
-      final args = data.argsAs<SaleDetailRouteArgs>(
-        orElse: () =>
-            SaleDetailRouteArgs(saleId: pathParams.getString('saleId')),
-      );
+      final args = data.argsAs<SaleDetailRouteArgs>();
       return SaleDetailScreen(
         key: args.key,
         saleId: args.saleId,
